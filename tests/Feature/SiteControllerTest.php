@@ -116,4 +116,20 @@ class SiteControllerTest extends TestCase
         $this->assertSame(88, substr_count($html, 'src="'.asset('assets/client-logos/')));
         $this->assertMatchesRegularExpression('/<ul class="about-brand-names"\s+aria-hidden="true"/', $html);
     }
+
+    public function test_about_uses_the_office_images_managed_in_the_home(): void
+    {
+        $this->get('/nosotros')->assertSee('src="'.asset('assets/ill-gt.svg').'"', false);
+
+        Storage::fake('public');
+        Storage::disk('public')->put('home/markets/gt.svg', '<svg/>');
+        $offices = [['mk' => 'gt', 'image' => 'home/markets/gt.svg', 'image_alt_es' => 'Guatemala', 'image_alt_en' => 'Guatemala']];
+        PageSection::create(['page' => 'home', 'section' => 'markets', 'content_es' => ['offices' => $offices], 'content_en' => ['offices' => $offices]]);
+        $image = Storage::disk('public')->url('home/markets/gt.svg');
+
+        $this->get('/')->assertSee($image, false);
+        $this->get('/nosotros')->assertSee('src="'.$image.'"', false)
+            ->assertDontSee('src="'.asset('assets/ill-gt.svg').'"', false)
+            ->assertSee('src="'.asset('assets/ill-cr.svg').'"', false);
+    }
 }

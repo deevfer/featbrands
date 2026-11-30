@@ -365,7 +365,7 @@ class ManageHomeHero extends Page
                                                                 ->visibility('public')
                                                                 ->maxSize(4096)
                                                                 ->helperText(
-                                                                    'Opcional. Si no se carga una imagen, '.
+                                                                    'Se muestra en el Home y en Nosotros. Si no se carga una imagen, '.
                                                                     'se conservará la ilustración original.'
                                                                 ),
 

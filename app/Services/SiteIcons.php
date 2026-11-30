@@ -118,10 +118,6 @@ class SiteIcons
             'url' => '/nosotros',
             'icons' => [
                 'manifesto' => ['Asterisco del manifiesto', '✳'],
-                'office_gt' => ['Ilustración de Guatemala', null],
-                'office_cr' => ['Ilustración de Costa Rica', null],
-                'office_sv' => ['Ilustración de El Salvador', null],
-                'office_us' => ['Ilustración de Estados Unidos', null],
             ],
         ],
         'contact' => [
