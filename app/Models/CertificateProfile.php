@@ -118,6 +118,18 @@ class CertificateProfile extends Model
         });
 
         static::updated(function (self $profile): void {
+            $replacedFiles = [];
+
+            foreach (['photo_path', 'badge_path'] as $fileField) {
+                if ($profile->wasChanged($fileField) && filled($profile->getOriginal($fileField))) {
+                    $replacedFiles[] = $profile->getOriginal($fileField);
+                }
+            }
+
+            if ($replacedFiles !== []) {
+                Storage::disk('public')->delete($replacedFiles);
+            }
+
             if (! $profile->wasChanged('slug')) {
                 return;
             }

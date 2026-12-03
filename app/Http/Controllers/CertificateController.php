@@ -97,12 +97,7 @@ class CertificateController extends Controller
             $path.($locale === 'en' ? '?lang=en' : '')
         );
 
-        $indexable = $siteSeo->publicIndexingEnabled()
-            && (bool) config('seo.indexing_enabled')
-            && (bool) (
-                $siteSeo->settings()['certificates_indexing_enabled']
-                ?? false
-            );
+        $indexable = $siteSeo->certificatesIndexable();
 
         $seo = $data['seo'];
 

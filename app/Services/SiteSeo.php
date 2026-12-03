@@ -26,20 +26,7 @@ class SiteSeo
     {
         $saved = Schema::hasTable('seo_settings') ? SeoSetting::find(1)?->data ?? [] : [];
 
-        return array_replace([
-            'public_url' => config('seo.public_url'),
-            'indexing_enabled' => config('seo.indexing_enabled'),
-            'certificates_indexing_enabled' => false,
-            'search_console_verification' => '',
-            'bing_verification' => '',
-            'facebook_domain_verification' => '',
-            'pinterest_verification' => '',
-            'custom_verification_tags' => '',
-            'default_image' => '/assets/feat-social.png',
-            'same_as' => [],
-            'llms_enabled' => true,
-        ], $saved);
-
+        return array_replace(['public_url' => config('seo.public_url'), 'indexing_enabled' => config('seo.indexing_enabled'), 'certificates_indexing_enabled' => false, 'search_console_verification' => '', 'bing_verification' => '', 'facebook_domain_verification' => '', 'pinterest_verification' => '', 'custom_verification_tags' => '', 'default_image' => '/assets/feat-social.png', 'same_as' => [], 'llms_enabled' => true], $saved);
     }
 
     /**
@@ -273,87 +260,49 @@ class SiteSeo
         return Str::limit(trim($text), $limit, '…');
     }
 
+    /**
+     * AI certificate landings are indexed only when the whole site is indexable and the CMS toggle is on.
+     */
+    public function certificatesIndexable(): bool
+    {
+        return $this->publicIndexingEnabled() && (bool) config('seo.indexing_enabled') && (bool) ($this->settings()['certificates_indexing_enabled'] ?? false);
+    }
+
     /** @return array<int, array{path: string, lastmod: ?string}> */
     public function sitemapEntries(?string $section = null, ?string $locale = null): array
     {
         $entries = [];
-
         if (! $section || $section === 'pages') {
             foreach (['es', 'en'] as $language) {
                 if ($locale && $language !== $locale) {
                     continue;
                 }
-
                 foreach ($language === 'es' ? [...self::PAGES, ...self::GEO_PAGES] : self::PAGES as $page) {
-                    $entries[] = [
-                        'path' => $this->mainPath($page, $language),
-                        'lastmod' => null,
-                    ];
+                    $entries[] = ['path' => $this->mainPath($page, $language), 'lastmod' => null];
                 }
             }
-
-            // Certificados IA publicados
-            if (
-                $this->publicIndexingEnabled()
-                && (bool) config('seo.indexing_enabled')
-                && (bool) ($this->settings()['certificates_indexing_enabled'] ?? false)
-            ) {
-                foreach (
-                    CertificateProfile::query()
-                        ->where('is_published', true)
-                        ->orderBy('id')
-                        ->cursor() as $profile
-                ) {
+            if ($this->certificatesIndexable()) {
+                foreach (CertificateProfile::query()->where('is_published', true)->orderBy('id')->cursor() as $profile) {
                     foreach (['es', 'en'] as $language) {
-                        if ($locale !== null && $locale !== $language) {
-                            continue;
+                        if (! $locale || $language === $locale) {
+                            $entries[] = ['path' => '/certificate/ai/'.$profile->slug.($language === 'en' ? '?lang=en' : ''), 'lastmod' => $profile->updated_at?->toIso8601String()];
                         }
-
-                        $entries[] = [
-                            'path' => '/certificate/ai/'.$profile->slug
-                                .($language === 'en' ? '?lang=en' : ''),
-                            'lastmod' => $profile->updated_at?->toIso8601String(),
-                        ];
                     }
                 }
             }
         }
-
         if (! $section || $section === 'posts') {
-            foreach (
-                BlogPost::published()
-                    ->when($locale, fn ($q) => $q->where('locale', $locale))
-                    ->orderBy('id')
-                    ->cursor() as $post
-            ) {
-                $entries[] = [
-                    'path' => $post->path,
-                    'lastmod' => (
-                        $post->original_updated_at ?? $post->published_at
-                    )->toIso8601String(),
-                ];
+            foreach (BlogPost::published()->when($locale, fn ($q) => $q->where('locale', $locale))->orderBy('id')->cursor() as $post) {
+                $entries[] = ['path' => $post->path, 'lastmod' => ($post->original_updated_at ?? $post->published_at)->toIso8601String()];
             }
         }
-
         if (! $section || $section === 'categories') {
             foreach (['es', 'en'] as $language) {
                 if ($locale && $language !== $locale) {
                     continue;
                 }
-
-                foreach (
-                    BlogCategory::whereHas(
-                        'posts',
-                        fn ($q) => $q->published()->where('locale', $language)
-                    )
-                        ->orderBy('id')
-                        ->get() as $category
-                ) {
-                    $entries[] = [
-                        'path' => ($language === 'en' ? '/en' : '')
-                            .'/blog/categories/'.$category->slug,
-                        'lastmod' => null,
-                    ];
+                foreach (BlogCategory::whereHas('posts', fn ($q) => $q->published()->where('locale', $language))->orderBy('id')->get() as $category) {
+                    $entries[] = ['path' => ($language === 'en' ? '/en' : '').'/blog/categories/'.$category->slug, 'lastmod' => null];
                 }
             }
         }

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\CertificateProfile;
 use App\Services\SiteSeo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -178,5 +179,26 @@ class CertificateProfileTest extends TestCase
             '/certificate/ai/'.$profile->slug,
             array_column($entries, 'path')
         );
+    }
+
+    public function test_certificate_page_loads_the_shared_site_styles(): void
+    {
+        $profile = CertificateProfile::factory()->published()->create();
+
+        $this->get('/certificate/ai/'.$profile->slug)->assertSee('css/specializations.css', false)->assertSee('css/certificate.css', false);
+        $this->get('/certificate/ai')->assertNotFound()->assertSee('css/specializations.css', false);
+    }
+
+    public function test_replacing_the_photo_or_badge_deletes_the_previous_file(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('certificates/ai/old-photo.jpg', 'photo');
+        Storage::disk('public')->put('certificates/ai/badges/badge.png', 'badge');
+        $profile = CertificateProfile::factory()->create(['photo_path' => 'certificates/ai/old-photo.jpg', 'badge_path' => 'certificates/ai/badges/badge.png']);
+
+        $profile->update(['photo_path' => 'certificates/ai/new-photo.jpg']);
+
+        Storage::disk('public')->assertMissing('certificates/ai/old-photo.jpg');
+        Storage::disk('public')->assertExists('certificates/ai/badges/badge.png');
     }
 }
