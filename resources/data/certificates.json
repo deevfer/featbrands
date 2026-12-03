@@ -1,0 +1,21 @@
+
+{
+  "es": {
+    "eyebrow": "Certificación en IA",
+    "services": "Servicios",
+    "contact": "Contacto",
+    "badgeAlt": "Certificado de inteligencia artificial",
+    "notFoundTitle": "Certificado no encontrado",
+    "notFoundBody": "El certificado que buscas no existe o no está disponible.",
+    "backHome": "Volver al inicio"
+  },
+  "en": {
+    "eyebrow": "AI Certification",
+    "services": "Services",
+    "contact": "Contact",
+    "badgeAlt": "Artificial intelligence certificate",
+    "notFoundTitle": "Certificate not found",
+    "notFoundBody": "The certificate you are looking for does not exist or is unavailable.",
+    "backHome": "Back to home"
+  }
+}

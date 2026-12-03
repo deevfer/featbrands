@@ -52,7 +52,7 @@ class GeoPagesTest extends TestCase
     }
 
     #[DataProvider('pages')]
-    public function test_new_page_renders_the_document_copy_verbatim(string $page): void
+    public function test_new_page_renders_the_document_copy_verbatim(string $page, int $questions): void
     {
         $xpath = $this->document($this->get('/'.$page)->assertOk()->getContent());
         $rendered = [];

@@ -43,7 +43,7 @@ class SetupProjectTest extends TestCase
         $this->assertStringContainsString('APP_KEY=base64:', File::get($this->directory.'/.env'));
         $this->assertTrue(Schema::hasTable('sessions'));
         $this->assertTrue(Schema::hasTable('jobs'));
-        $this->assertSame($this->directory.'/uploads', readlink($this->directory.'/storage'));
+        $this->assertSame(str_replace('\\', '/', $this->directory.'/uploads'), str_replace('\\', '/', readlink($this->directory.'/storage')));
         $this->assertDatabaseCount('users', 0);
     }
 

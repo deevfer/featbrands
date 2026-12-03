@@ -27,6 +27,9 @@
         <link rel="stylesheet" href="{{ asset('css/agency.css').'?v='.filemtime(public_path('css/agency.css')) }}">
         <script src="{{ asset('js/agency.js').'?v='.filemtime(public_path('js/agency.js')) }}" defer></script>
     @endif
+    @if ($page === 'certificate')
+        <link rel="stylesheet" href="{{ asset('css/certificate.css').'?v='.filemtime(public_path('css/certificate.css')) }}">
+    @endif
 </head>
 <body data-page="{{ $page }}" data-market="{{ $market }}" data-performance-url="{{ $performanceUrl }}">
     <a class="skip-link" href="#main-content">{{ $t['skipLink'] }}</a>

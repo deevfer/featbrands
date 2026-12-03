@@ -165,6 +165,24 @@ class SiteContent
             'locked' => ['body.*.type'],
             'growable' => ['body.*.items', 'body.*.links'],
         ],
+        'certificate' => [
+            'url' => '/certificate/ai',
+            'label' => 'Certificados IA',
+            'file' => 'certificates.json',
+            'groups' => [
+                'Portada' => [
+                    'eyebrow',
+                    'services',
+                    'contact',
+                    'badgeAlt',
+                ],
+                'Página no encontrada' => [
+                    'notFoundTitle',
+                    'notFoundBody',
+                    'backHome',
+                ],
+            ],
+        ],
     ];
 
     /** Logos used across the layout, stored once for both languages. */

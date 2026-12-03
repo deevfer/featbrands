@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\ContactIntentController;
 use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\EmailPreviewController;
@@ -30,7 +31,14 @@ Route::middleware(DetectVisitorRegion::class)->group(function (): void {
     Route::get('/casos', [SiteController::class, 'cases'])->name('cases');
     Route::get('/nosotros', [SiteController::class, 'about'])->name('about');
     Route::get('/contacto', [SiteController::class, 'contact'])->name('contact');
+
+    Route::get('/certificate/ai', [CertificateController::class, 'index'])
+        ->name('certificate.ai.index');
+
+    Route::get('/certificate/ai/{slug}', [CertificateController::class, 'show'])
+        ->name('certificate.ai.show');
 });
+
 foreach (SiteSeo::GEO_PAGES as $geoPage) {
     Route::get('/'.$geoPage, [SiteController::class, 'geo'])->name($geoPage);
 }
