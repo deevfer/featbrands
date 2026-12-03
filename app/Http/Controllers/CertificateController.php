@@ -173,14 +173,8 @@ class CertificateController extends Controller
             [
                 'viewName' => 'site.certificate-404',
                 'languageUrls' => [
-                    'es' => route('home', [
-                        'lang' => 'es',
-                        'market' => $market,
-                    ]),
-                    'en' => route('home', [
-                        'lang' => 'en',
-                        'market' => $market,
-                    ]),
+                    'es' => $request->url().'?'.http_build_query(['lang' => 'es', 'market' => $market]),
+                    'en' => $request->url().'?'.http_build_query(['lang' => 'en', 'market' => $market]),
                 ],
             ]
         );

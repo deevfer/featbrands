@@ -90,7 +90,7 @@
                 signal: request.signal,
                 credentials: 'same-origin',
             });
-            if (!response.ok) throw new Error('Language request failed');
+            if (!response.ok && response.status !== 404) throw new Error('Language request failed');
             const html = await response.text();
             if (request.signal.aborted) return;
             const translated = new DOMParser().parseFromString(html, 'text/html');

@@ -201,4 +201,16 @@ class CertificateProfileTest extends TestCase
         Storage::disk('public')->assertMissing('certificates/ai/old-photo.jpg');
         Storage::disk('public')->assertExists('certificates/ai/badges/badge.png');
     }
+
+    public function test_language_switch_on_the_certificate_404_stays_on_the_same_url(): void
+    {
+        $this->get('/certificate/ai/no-existe?market=cr')
+            ->assertNotFound()
+            ->assertSee('href="'.url('/certificate/ai/no-existe').'?lang=en&amp;market=cr" data-language="en"', false);
+
+        $this->get('/certificate/ai?lang=en')
+            ->assertNotFound()
+            ->assertSeeText('Certificate not found')
+            ->assertSee('href="'.url('/certificate/ai').'?lang=es&amp;market=gt" data-language="es"', false);
+    }
 }
