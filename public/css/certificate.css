@@ -89,6 +89,52 @@
     align-items: center;
 }
 
+/* Programa de certificación */
+.certificate-program {
+    border-top: 1px solid rgba(17, 17, 17, .16);
+    padding: clamp(48px, 6vw, 90px) 0;
+    background: #fff;
+}
+
+.certificate-program-inner {
+    max-width: 900px;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.certificate-program .certificate-program-inner h2 {
+    font-size: clamp(30px, 4vw, 54px);
+    line-height: 1.12;
+    margin-bottom: 28px;
+}
+
+.certificate-program-inner > p + p {
+    margin-top: 18px;
+}
+
+.certificate-program .certificate-program-inner h3 {
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.2;
+    margin: 38px 0 20px;
+}
+
+.certificate-program-skills {
+    list-style: disc;
+    padding-inline-start: 24px;
+}
+
+.certificate-program-skills li + li {
+    margin-top: 18px;
+}
+
+.certificate-program-label {
+    border-top: 1px solid rgba(17, 17, 17, .16);
+    margin-top: 32px;
+    padding-top: 22px;
+    font-weight: 600;
+}
+
 /* Página 404 */
 .certificate-not-found {
     padding: 120px 0;

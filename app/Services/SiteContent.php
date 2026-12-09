@@ -176,6 +176,14 @@ class SiteContent
                     'contact',
                     'badgeAlt',
                 ],
+                'Programa de certificación' => [
+                    'programTitle',
+                    'programIntro',
+                    'programApproach',
+                    'programSkillsTitle',
+                    'programSkills',
+                    'programCertificate',
+                ],
                 'Página no encontrada' => [
                     'notFoundTitle',
                     'notFoundBody',

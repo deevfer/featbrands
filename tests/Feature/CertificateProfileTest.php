@@ -2,11 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\ManageCertificateTexts;
 use App\Models\CertificateProfile;
+use App\Models\PageSection;
+use App\Models\User;
+use App\Services\SiteContent;
 use App\Services\SiteSeo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class CertificateProfileTest extends TestCase
@@ -23,6 +28,63 @@ class CertificateProfileTest extends TestCase
             ->assertOk()
             ->assertSeeText($profile->name)
             ->assertSeeText($profile->job_title_es);
+    }
+
+    public function test_certificate_program_is_shared_and_localized_with_each_profile_name(): void
+    {
+        $first = CertificateProfile::factory()->published()->create(['name' => 'Ana Pérez']);
+        $second = CertificateProfile::factory()->published()->create(['name' => 'Luis López']);
+
+        foreach ([$first, $second] as $profile) {
+            $path = '/certificate/ai/'.$profile->slug;
+            $this->get($path.'?lang=es')
+                ->assertOk()
+                ->assertSeeText('Equipo certificado en pensamiento crítico con inteligencia artificial')
+                ->assertSeeText($profile->name.' forma parte del equipo de Feat.')
+                ->assertSeeText('Lo que '.$profile->name.' domina después del programa')
+                ->assertSeeText('Entender el problema antes de resolverlo.')
+                ->assertSeeText('Certificado: AI Thinking Lab.')
+                ->assertDontSee('[Nombre]');
+
+            $this->get($path.'?lang=en')
+                ->assertOk()
+                ->assertSeeText('Team certified in critical thinking with artificial intelligence')
+                ->assertSeeText($profile->name.' is part of the Feat. team')
+                ->assertSeeText('What '.$profile->name.' has mastered after the program')
+                ->assertSeeText('Understand the problem before solving it.')
+                ->assertSeeText('Certificate: AI Thinking Lab.')
+                ->assertDontSee('[Nombre]');
+        }
+    }
+
+    public function test_certificate_program_defaults_preserve_existing_cms_copy_and_can_be_edited(): void
+    {
+        $profile = CertificateProfile::factory()->published()->create(['name' => 'Ana Pérez']);
+        PageSection::create([
+            'page' => SiteContent::PAGE,
+            'section' => 'certificate',
+            'content_es' => ['eyebrow' => 'Certificado personalizado'],
+            'content_en' => ['eyebrow' => 'Custom certificate'],
+        ]);
+        $path = '/certificate/ai/'.$profile->slug;
+
+        $this->get($path.'?lang=es')
+            ->assertSeeText('Certificado personalizado')
+            ->assertSeeText('Equipo certificado en pensamiento crítico con inteligencia artificial');
+
+        $this->actingAs(User::factory()->create());
+        Livewire::test(ManageCertificateTexts::class)
+            ->set('data.c0.es.programIntro', '[Nombre] — texto editado desde el CMS.')
+            ->set('data.c0.en.programSkillsTitle', 'Skills acquired by [Nombre]')
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get($path.'?lang=es')
+            ->assertSeeText('Certificado personalizado')
+            ->assertSeeText('Ana Pérez — texto editado desde el CMS.');
+        $this->get($path.'?lang=en')
+            ->assertSeeText('Custom certificate')
+            ->assertSeeText('Skills acquired by Ana Pérez');
     }
 
     public function test_unpublished_certificate_returns_404(): void

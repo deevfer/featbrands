@@ -6,7 +6,34 @@
     "badgeAlt": "Certificado de inteligencia artificial",
     "notFoundTitle": "Certificado no encontrado",
     "notFoundBody": "El certificado que buscas no existe o no está disponible.",
-    "backHome": "Volver al inicio"
+    "backHome": "Volver al inicio",
+    "programTitle": "Equipo certificado en pensamiento crítico con inteligencia artificial",
+    "programIntro": "[Nombre] forma parte del equipo de Feat. capacitado y certificado en el AI Thinking Lab, un programa de pensamiento crítico aplicado a la inteligencia artificial. Todo el equipo lo completó entre octubre y diciembre de 2026: entrenamiento en vivo, trabajando sobre retos reales de creatividad, diseño, estrategia y cuentas.",
+    "programApproach": "En Feat. no aceptamos la primera respuesta de la IA. La usamos para pensar mejor: cuestionamos lo que propone, la contrastamos con lo que sabemos de tu marca y solo entregamos lo que podemos sustentar.",
+    "programSkillsTitle": "Lo que [Nombre] domina después del programa",
+    "programSkills": [
+      {
+        "title": "Entender el problema antes de resolverlo.",
+        "body": "Separa lo que se pidió de lo que realmente hay que resolver. Identifica objetivos, audiencia, contexto y restricciones, y detecta los supuestos y la información que falta antes de empezar."
+      },
+      {
+        "title": "Pensar con IA, no delegarle el pensamiento.",
+        "body": "Le da a la IA contexto y dirección. La usa para encontrar vacíos y cuestionar supuestos, y verifica lo que necesita verificación."
+      },
+      {
+        "title": "Evaluar con exigencia.",
+        "body": "Detecta respuestas genéricas o poco pertinentes y revisa que cada propuesta sea coherente con el objetivo, la audiencia y la marca antes de que llegue al cliente."
+      },
+      {
+        "title": "Sustentar cada decisión.",
+        "body": "Explica por qué recomienda una solución y cómo se conecta con el problema. Trabaja con puntos de revisión y reglas claras de uso de IA en cada entregable."
+      },
+      {
+        "title": "Aplicado a casos reales.",
+        "body": "Durante el programa, el equipo construyó con IA una campaña completa para una marca de consumo masivo: diagnóstico, concepto, plan de medios, piezas y KPIs. También auditó propuestas para decidir si aprobarlas, corregirlas o rechazarlas, con evidencia y nivel de riesgo."
+      }
+    ],
+    "programCertificate": "Certificado: AI Thinking Lab. Pensamiento crítico e inteligencia artificial aplicada."
   },
   "en": {
     "eyebrow": "AI Certification",
@@ -15,6 +42,33 @@
     "badgeAlt": "Artificial intelligence certificate",
     "notFoundTitle": "Certificate not found",
     "notFoundBody": "The certificate you are looking for does not exist or is unavailable.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "programTitle": "Team certified in critical thinking with artificial intelligence",
+    "programIntro": "[Nombre] is part of the Feat. team trained and certified through AI Thinking Lab, a program in critical thinking applied to artificial intelligence. The entire team completed it between October and December 2026: live training focused on real challenges in creativity, design, strategy and account management.",
+    "programApproach": "At Feat., we do not accept AI’s first answer. We use it to think better: we question its suggestions, compare them with what we know about your brand, and only deliver what we can substantiate.",
+    "programSkillsTitle": "What [Nombre] has mastered after the program",
+    "programSkills": [
+      {
+        "title": "Understand the problem before solving it.",
+        "body": "Distinguishes what was requested from what actually needs to be solved. Identifies objectives, audience, context and constraints, and detects assumptions and missing information before getting started."
+      },
+      {
+        "title": "Think with AI, rather than delegating thinking to it.",
+        "body": "Gives AI context and direction. Uses it to identify gaps and challenge assumptions, and verifies what needs verification."
+      },
+      {
+        "title": "Evaluate rigorously.",
+        "body": "Identifies generic or irrelevant responses and checks that each proposal aligns with the objective, audience and brand before it reaches the client."
+      },
+      {
+        "title": "Substantiate every decision.",
+        "body": "Explains why a solution is recommended and how it relates to the problem. Works with review checkpoints and clear rules for AI use in every deliverable."
+      },
+      {
+        "title": "Applied to real cases.",
+        "body": "During the program, the team used AI to build a complete campaign for a consumer goods brand: assessment, concept, media plan, assets and KPIs. The team also audited proposals to decide whether to approve, revise or reject them, based on evidence and risk level."
+      }
+    ],
+    "programCertificate": "Certificate: AI Thinking Lab. Critical thinking and applied artificial intelligence."
   }
 }

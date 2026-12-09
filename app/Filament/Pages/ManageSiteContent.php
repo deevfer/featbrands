@@ -98,6 +98,9 @@ abstract class ManageSiteContent extends Page
         'analyticsTitle' => 'Analítica (título)', 'analyticsBody' => 'Analítica (texto)', 'marketingTitle' => 'Marketing (título)', 'marketingBody' => 'Marketing (texto)',
         'accept' => 'Botón "Aceptar todas"', 'reject' => 'Botón "Solo necesarias"', 'configure' => 'Botón "Configurar"', 'save' => 'Botón "Guardar"',
         'close' => 'Botón "Cerrar" (accesibilidad)',
+        'programTitle' => 'Título del programa', 'programIntro' => 'Descripción del programa',
+        'programApproach' => 'Enfoque de Feat.', 'programSkillsTitle' => 'Título de competencias',
+        'programSkills' => 'Competencias', 'programCertificate' => 'Texto del certificado',
     ];
 
     public function mount(): void
@@ -322,6 +325,10 @@ abstract class ManageSiteContent extends Page
 
         // Locked values are not sent back: SiteContent keeps the original one.
         $field->label($label)->hiddenLabel($label === '')->disabled($locked)->dehydrated(! $locked);
+
+        if (in_array($name, ['programIntro', 'programSkillsTitle'], true)) {
+            $field->helperText('Usa [Nombre] para insertar automáticamente el nombre de cada integrante, también en inglés.');
+        }
 
         if ($isLink) {
             $field->maxLength(500)->helperText('Vacío = enlace automático. Acepta /ruta, #ancla, https://, mailto: o tel:.');

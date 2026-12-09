@@ -60,5 +60,24 @@
             </div>
         </div>
     </section>
+
+    <section class="certificate-program" aria-labelledby="certificate-program-title">
+        <div class="service-width certificate-program-inner">
+            <h2 id="certificate-program-title">{{ $certificateCopy['programTitle'] }}</h2>
+            <p>{{ str_replace('[Nombre]', $certificate->name, $certificateCopy['programIntro']) }}</p>
+            <p>{{ $certificateCopy['programApproach'] }}</p>
+
+            <h3>{{ str_replace('[Nombre]', $certificate->name, $certificateCopy['programSkillsTitle']) }}</h3>
+            <ul class="certificate-program-skills">
+                @foreach ($certificateCopy['programSkills'] as $skill)
+                    <li>
+                        <strong>{{ $skill['title'] }}</strong> {{ $skill['body'] }}
+                    </li>
+                @endforeach
+            </ul>
+
+            <p class="certificate-program-label">{{ $certificateCopy['programCertificate'] }}</p>
+        </div>
+    </section>
 </main>
 @endsection
