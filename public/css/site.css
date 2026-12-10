@@ -62,6 +62,7 @@ a{cursor:pointer;text-decoration:none}
 button{font-family:inherit}
 [hidden]{display:none!important}
 .site-icon{display:inline-block;width:auto;height:1em;vertical-align:-.125em;object-fit:contain}
+.footer-social{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 0 -9px}.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:#9E9E9E;font-size:20px;line-height:1;transition:color .15s ease}.footer-social a:focus-visible{outline:1px solid #9E9E9E;outline-offset:2px}.footer-social .site-icon{height:22px}
 :focus-visible{outline:3px solid #FB6C26;outline-offset:4px}
 section[id],footer[id],[id^="specialization-"]{scroll-margin-top:145px}
 .skip-link{position:fixed;left:16px;top:-100px;z-index:100;background:#FDDB02;color:#000;padding:12px 20px;border-radius:30px}

@@ -242,6 +242,48 @@ class SiteSeo
         return ['@type' => 'Organization', '@id' => $this->origin().'/#organization', 'name' => 'Feat.', 'url' => $this->origin().'/', 'logo' => $this->absolute('/assets/feat-black.svg'), ...$profile, ...($sameAs ? ['sameAs' => $sameAs] : [])];
     }
 
+    /**
+     * Social networks known to the footer, by host.
+     *
+     * @var array<string, array{0: string, 1: list<string>}>
+     */
+    public const SOCIAL_NETWORKS = [
+        'linkedin' => ['LinkedIn', ['linkedin.com']],
+        'instagram' => ['Instagram', ['instagram.com']],
+        'facebook' => ['Facebook', ['facebook.com', 'fb.com']],
+        'youtube' => ['YouTube', ['youtube.com', 'youtu.be']],
+        'x' => ['X', ['x.com', 'twitter.com']],
+        'tiktok' => ['TikTok', ['tiktok.com']],
+        'behance' => ['Behance', ['behance.net']],
+    ];
+
+    /**
+     * The official profiles of the SEO panel that belong to a known social network, in the
+     * order they were saved; directories such as DesignRush stay only in sameAs.
+     *
+     * @return list<array{network: string, label: string, url: string}>
+     */
+    public function socialProfiles(): array
+    {
+        $profiles = [];
+
+        foreach ((array) ($this->settings()['same_as'] ?? []) as $url) {
+            if (! is_string($url) || preg_match('~^https://[^\s]+$~i', $url) !== 1) {
+                continue;
+            }
+
+            $host = preg_replace('~^(www\.|m\.)~', '', strtolower((string) parse_url($url, PHP_URL_HOST)));
+
+            foreach (self::SOCIAL_NETWORKS as $network => [$label, $hosts]) {
+                if (in_array($host, $hosts, true) && ! in_array($network, array_column($profiles, 'network'), true)) {
+                    $profiles[] = ['network' => $network, 'label' => $label, 'url' => $url];
+                }
+            }
+        }
+
+        return $profiles;
+    }
+
     /** SEO fields saved from the page CMS (Filament "Manage*" pages); they take priority over the SEO panel. @return array<string, mixed> */
     public function cmsSeo(string $page, string $locale): array
     {

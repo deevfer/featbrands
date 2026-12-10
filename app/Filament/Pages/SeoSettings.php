@@ -54,7 +54,7 @@ class SeoSettings extends Page
                 TextInput::make('pinterest_verification')->label('Pinterest')->maxLength(255)->regex('/^[A-Za-z0-9_-]*$/'),
                 Textarea::make('custom_verification_tags')->label('Otras etiquetas de verificación')->rows(3)->helperText('Pega etiquetas <meta> completas de otras herramientas. Solo se publican etiquetas <meta>.'),
             ]),
-            Section::make('Perfiles de la organización')->description('URLs públicas de los perfiles oficiales de Feat. (LinkedIn, Instagram, DesignRush). Se publican como sameAs en el schema Organization; vacío no se emite.')->schema([
+            Section::make('Perfiles de la organización')->description('URLs públicas de los perfiles oficiales de Feat. (LinkedIn, Instagram, DesignRush). Se publican como sameAs en el schema Organization; vacío no se emite. Los de LinkedIn, Instagram, Facebook, YouTube, X, TikTok y Behance también se muestran como íconos en el footer, en el mismo orden.')->schema([
                 TagsInput::make('same_as')->label('Perfiles oficiales (sameAs)')->placeholder('https://…')->nestedRecursiveRules(['url', 'starts_with:https://', 'max:500'])->helperText('Pega cada URL completa y presiona Enter.'),
             ]),
         ])->statePath('data');

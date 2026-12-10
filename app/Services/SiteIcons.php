@@ -33,6 +33,19 @@ class SiteIcons
                 'office_closed' => ['Oficina cerrada (Home y Nosotros)', '+'],
             ],
         ],
+        'footer' => [
+            'label' => 'Footer',
+            'url' => '/',
+            'icons' => [
+                'social_linkedin' => ['Red social: LinkedIn', null],
+                'social_instagram' => ['Red social: Instagram', null],
+                'social_facebook' => ['Red social: Facebook', null],
+                'social_youtube' => ['Red social: YouTube', null],
+                'social_x' => ['Red social: X', null],
+                'social_tiktok' => ['Red social: TikTok', null],
+                'social_behance' => ['Red social: Behance', null],
+            ],
+        ],
         'home' => [
             'label' => 'Home',
             'url' => '/',
